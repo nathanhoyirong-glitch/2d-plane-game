@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2D Realistic Flight Simulator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="gameCanvas"></canvas>
+        <div id="ui-panel">
+            <div id="hud">
+                <div class="hud-section">
+                    <div class="hud-label">ALTITUDE</div>
+                    <div id="altitude" class="hud-value">0 ft</div>
+                </div>
+                <div class="hud-section">
+                    <div class="hud-label">SPEED</div>
+                    <div id="speed" class="hud-value">0 kts</div>
+                </div>
+                <div class="hud-section">
+                    <div class="hud-label">PITCH</div>
+                    <div id="pitch" class="hud-value">0°</div>
+                </div>
+                <div class="hud-section">
+                    <div class="hud-label">FUEL</div>
+                    <div id="fuel" class="hud-value">100%</div>
+                </div>
+                <div class="hud-section">
+                    <div class="hud-label">HEADING</div>
+                    <div id="heading" class="hud-value">0°</div>
+                </div>
+            </div>
+            <div id="status-bar">
+                <span id="status-text">Ready for takeoff</span>
+            </div>
+            <div id="controls-info">
+                <p><strong>Controls:</strong> Arrow Keys / WASD - Control | Space - Throttle | R - Reset</p>
+                <p id="secret-hint" style="color: #666; display: none;"><strong>Secret:</strong> Land at all 3 runways to unlock secret level!</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="physics.js"></script>
+    <script src="graphics.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
