@@ -51,7 +51,7 @@ class Graphics {
     }
 
     drawRunway(runway) {
-        const { x, y, width, height, name, active } = runway;
+        const { x, y, width, height, name } = runway;
 
         // Runway shadow
         this.ctx.fillStyle = 'rgba(0, 0, 0, 0.2)';
@@ -90,13 +90,6 @@ class Graphics {
         this.ctx.textAlign = 'center';
         this.ctx.fillText(name, x + width / 2, y + height / 2 + 5);
 
-        // Active runway indicator
-        if (active) {
-            this.ctx.strokeStyle = '#00ff00';
-            this.ctx.lineWidth = 3;
-            this.ctx.strokeRect(x - 5, y - 5, width + 10, height + 10);
-        }
-
         // Landing zone highlight
         this.ctx.fillStyle = 'rgba(0, 255, 0, 0.1)';
         this.ctx.fillRect(x, y + height - 30, width, 30);
@@ -111,6 +104,10 @@ class Graphics {
         this.ctx.fillStyle = 'rgba(0, 0, 0, 0.3)';
         this.ctx.fillRect(-plane.width / 2, -plane.height / 2 + 2, plane.width, plane.height);
 
+        // Wings (draw first so plane body is on top)
+        this.ctx.fillStyle = '#8b0000';
+        this.ctx.fillRect(-plane.width / 2, -plane.height / 2, plane.width, plane.height);
+
         // Main fuselage
         this.ctx.fillStyle = '#c41e3a';
         this.ctx.beginPath();
@@ -121,15 +118,11 @@ class Graphics {
         this.ctx.closePath();
         this.ctx.fill();
 
-        // Cockpit window
+        // Cockpit window - using arc instead of ellipse for better compatibility
         this.ctx.fillStyle = '#4a90e2';
         this.ctx.beginPath();
-        this.ctx.ellipse(plane.width / 4, -plane.height / 4, 4, 5, 0, 0, Math.PI * 2);
+        this.ctx.arc(plane.width / 4, -plane.height / 4, 3, 0, Math.PI * 2);
         this.ctx.fill();
-
-        // Wings
-        this.ctx.fillStyle = '#8b0000';
-        this.ctx.fillRect(-plane.width / 2, -plane.height / 2, plane.width, plane.height);
 
         // Wing tips
         this.ctx.fillStyle = '#a52a2a';
